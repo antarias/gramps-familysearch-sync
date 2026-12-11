@@ -23,7 +23,9 @@ lines:
 ## Layers
 
 Each layer only imports the ones above it in this list. PersonFS itself was
-removed from this repository in 0.5.0; the paths `source/PersonFS/...` below
+removed from the repository in 0.5.0 (this repository started as
+antarias/gramps-addons, where the addon was in `source/`); the paths
+`source/PersonFS/...` below
 refer to its git history.
 
 | # | Layer | Package | Depends on | Gramps? |
@@ -203,7 +205,7 @@ strings, global state.
 
 ## Tests
 
-`python -m unittest discover tests` from `source/FamilySearchSync`. Fixtures
+`python -m unittest discover tests` from `FamilySearchSync`. Fixtures
 in `tests/fixtures/` are built from the capture with names, ids and places
 replaced (`dev/make_fixtures.py`); the raw capture is personal data and is
 never committed. Tests of the Gramps adapter are skipped when Gramps cannot

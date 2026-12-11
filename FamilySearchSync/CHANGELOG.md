@@ -3,6 +3,10 @@
 FamilySearch Sync, a rewrite of PersonFS by Jean Michault. Newest first.
 
 ## 0.16.2 — 2026-12-11
+- Moved to its own repository,
+  [antarias/gramps-familysearch-sync](https://github.com/antarias/gramps-familysearch-sync),
+  with the whole history (Addon Manager project URL
+  `https://raw.githubusercontent.com/antarias/gramps-familysearch-sync/main`).
 - The people views are renamed **FS People** (flat list) and **FS Grouped
   People** (grouped by surname); their settings are kept.
 - The Gramps People views are hidden while the addon is installed (only in

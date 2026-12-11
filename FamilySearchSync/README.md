@@ -14,8 +14,8 @@ and it keeps what PersonFS wrote in a tree. What changed in each version is in
 
 1. In Gramps open the **Addon Manager** (*Edit → Preferences → Addons*) and add
    a project:
-   - Name: `antarias`
-   - URL: `https://raw.githubusercontent.com/antarias/gramps-addons/master`
+   - Name: `FamilySearch Sync`
+   - URL: `https://raw.githubusercontent.com/antarias/gramps-familysearch-sync/main`
 2. Check for updates and install **FamilySearch Sync**.
 3. Restart Gramps.
 
@@ -264,7 +264,7 @@ any time.
 | The data looks old | **Refresh** in the gramplet, or run the tool with the cache days at 0. |
 | The Gramps People views are gone | They are hidden on purpose: see [People views](#people-views-with-the-fsid). |
 | No tag colours in Pedigree | Tick *Show tags* in its *Configure View*; a person never compared has no tag. |
-| Something else | Note what you did and the error, and open an issue at [antarias/gramps-addons](https://github.com/antarias/gramps-addons/issues). |
+| Something else | Note what you did and the error, and open an issue at [antarias/gramps-familysearch-sync](https://github.com/antarias/gramps-familysearch-sync/issues). |
 
 ## Moving from PersonFS
 

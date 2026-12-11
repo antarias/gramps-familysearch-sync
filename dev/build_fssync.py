@@ -12,7 +12,7 @@ import re
 import tarfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SOURCE = os.path.join(ROOT, 'source')
+SOURCE = ROOT
 ADDON = 'FamilySearchSync'
 
 
@@ -43,8 +43,8 @@ def main():
   with open(listing_path, encoding='utf-8') as f:
     listing = json.load(f)
   entry = {'n': 'FamilySearch Sync', 'i': 'FamilySearchSync compare', 't': 2,
-           'd': 'Compares, links and (soon) imports between Gramps and FamilySearch. '
-                'Beta: successor of PersonFS.',
+           'd': 'Compares, links and imports between Gramps and the FamilySearch '
+                'Family Tree. Successor of PersonFS.',
            'v': version(), 'g': '6.0', 's': 2, 'z': ADDON + '.addon.tgz'}
   listing = [e for e in listing if e.get('z') != entry['z']] + [entry]
   with open(listing_path, 'w', encoding='utf-8') as f:

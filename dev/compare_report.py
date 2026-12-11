@@ -14,8 +14,7 @@ import shutil
 import sys
 import tempfile
 
-ADDON = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'source',
-                     'FamilySearchSync')
+ADDON = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'FamilySearchSync')
 sys.path.insert(0, os.path.abspath(ADDON))
 
 from fssync.fsclient import FsClient, CaptureSource          # noqa: E402
