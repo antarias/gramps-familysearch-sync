@@ -2,6 +2,13 @@
 
 FamilySearch Sync, a rewrite of PersonFS by Jean Michault. Newest first.
 
+## 0.17.1 — 2026-12-15
+- Registration guard rails (suggested on the Gramps forum): the plugins
+  register only on Gramps 6.0, 6.1 and 6.2; any other version skips them with
+  a warning instead of risking the registration of other addons.
+- Help: every plugin of the set points to one `HELP_URL`, the announcement
+  thread on the Gramps forum during the beta.
+
 ## 0.17.0 — 2026-12-14
 - First public beta, read-only on FamilySearch.
 - README: privacy, known limitations, how to give feedback, a note that the

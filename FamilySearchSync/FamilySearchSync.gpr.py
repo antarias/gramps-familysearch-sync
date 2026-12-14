@@ -5,7 +5,21 @@
 # Based on PersonFS, Copyright © 2022 Jean Michault
 # License «GPL-3.0-or-later»
 #
-from gramps.version import major_version
+# Registration guard rails. Gramps loads a plugin only when its
+# gramps_target_version is the running Gramps major.minor version. This addon
+# is written for Gramps 6.0 and accepts the 6.x versions below; any other
+# version (older ones without gramps.version.VERSION_TUPLE included) gets
+# '6.0', so Gramps skips it with a warning instead of failing to register.
+SUPPORTED = ('6.0', '6.1', '6.2')
+try:
+  from gramps.version import VERSION_TUPLE as _VERSION
+  _RUNNING = '%d.%d' % tuple(_VERSION[:2])
+except Exception:
+  _RUNNING = None
+TARGET = _RUNNING if _RUNNING in SUPPORTED else SUPPORTED[0]
+
+# Help for every plugin of the set, changed in this one line after the beta.
+HELP_URL = 'https://gramps.discourse.group/t/10371'
 
 # Beta: it can be installed next to PersonFS (different ids and tool names).
 # Both read and write the same tags and the same personfs_stato table.
@@ -14,8 +28,9 @@ register(TOOL,
     id = 'FamilySearchSync compare',
     name = _("FamilySearch Sync: Compare"),
     description = _("Compares the persons linked to FamilySearch and tags the differences."),
-    version = '0.17.0',
-    gramps_target_version = major_version,
+    version = '0.17.1',
+    gramps_target_version = TARGET,
+    help_url = HELP_URL,
     status = BETA,
     fname = 'FamilySearchSyncTools.py',
     category = TOOL_DBPROC,
@@ -31,8 +46,9 @@ register(TOOL,
     name = _("FamilySearch Sync: Import Ancestors"),
     description = _("Imports the FamilySearch ancestors of a person (and their "
                     "descendants if asked), linking the Gramps persons already there."),
-    version = '0.17.0',
-    gramps_target_version = major_version,
+    version = '0.17.1',
+    gramps_target_version = TARGET,
+    help_url = HELP_URL,
     status = BETA,
     fname = 'FamilySearchSyncTools.py',
     category = TOOL_DBPROC,
@@ -48,8 +64,9 @@ register(TOOL,
     name = _("FamilySearch Sync: Import Descendants"),
     description = _("Imports the FamilySearch spouses and descendants of a person, "
                     "linking the Gramps persons already there."),
-    version = '0.17.0',
-    gramps_target_version = major_version,
+    version = '0.17.1',
+    gramps_target_version = TARGET,
+    help_url = HELP_URL,
     status = BETA,
     fname = 'FamilySearchSyncTools.py',
     category = TOOL_DBPROC,
@@ -65,8 +82,9 @@ register(GRAMPLET,
     name = _("FamilySearch Sync"),
     description = _("The active person side by side with its FamilySearch person; "
                     "search, link, unlink, copy data and import relatives."),
-    version = '0.17.0',
-    gramps_target_version = major_version,
+    version = '0.17.1',
+    gramps_target_version = TARGET,
+    help_url = HELP_URL,
     status = BETA,
     fname = 'FamilySearchSyncGramplet.py',
     height = 350,
@@ -87,8 +105,9 @@ for _view_id, _view_name, _view_class, _icon in (
       id = _view_id,
       name = _view_name,
       description = _("The People view with an FSID (FamilySearch ID) column after the ID."),
-      version = '0.17.0',
-      gramps_target_version = major_version,
+      version = '0.17.1',
+      gramps_target_version = TARGET,
+    help_url = HELP_URL,
       status = BETA,
       fname = 'FamilySearchSyncViews.py',
       authors = ['Antonio Arias'],
@@ -137,6 +156,7 @@ def _hide_gramps_people_views():
 
 
 try:
-  _hide_gramps_people_views()
+  if _RUNNING == TARGET:                # only where the views are registered
+    _hide_gramps_people_views()
 except Exception as _error:             # never stop Gramps from starting
   print('FamilySearch Sync: the Gramps People views were not hidden (%s)' % _error)
