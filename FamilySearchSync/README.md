@@ -294,6 +294,9 @@ any time.
 
 ## Known limitations
 
+- An official FamilySearch integration is coming with Gramps 6.1 (in beta).
+  FamilySearch Sync is not related to it; it works with the stable Gramps 6.0
+  today, and you can keep using it after 6.1 is released.
 - Read-only: nothing can be sent to FamilySearch yet (writing is planned
   once FamilySearch Sync has its own registered application).
 - The user interface is in English (a Spanish translation is planned).
