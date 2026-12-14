@@ -1,0 +1,14 @@
+name: Suggestion
+description: An idea to make FamilySearch Sync more useful
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like it to do?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why, and how do you do it today?

@@ -6,6 +6,13 @@ Family Tree, and imports FamilySearch data and relatives into Gramps without
 duplicating anybody. It only reads FamilySearch: nothing is ever written to
 the FamilySearch tree.
 
+**Public beta.** Back up your tree and tell us what you find:
+[issues](https://github.com/antarias/gramps-familysearch-sync/issues) for bugs and
+suggestions, [Discussions](https://github.com/antarias/gramps-familysearch-sync/discussions)
+for questions. Not made, endorsed or supported by FamilySearch.
+
+![The FS People view and the FamilySearch gramplet (fictitious sample tree)](docs/images/fs-people-and-gramplet.png)
+
 - Tools: **Compare** tags what differs; **Import Ancestors** and **Import
   Descendants** bring a whole branch, or only link the persons already in
   Gramps.

@@ -44,7 +44,7 @@ def main():
     listing = json.load(f)
   entry = {'n': 'FamilySearch Sync', 'i': 'FamilySearchSync compare', 't': 2,
            'd': 'Compares, links and imports between Gramps and the FamilySearch '
-                'Family Tree. Successor of PersonFS.',
+                'Family Tree (read-only on FamilySearch). Public beta, successor of PersonFS.',
            'v': version(), 'g': '6.0', 's': 2, 'z': ADDON + '.addon.tgz'}
   listing = [e for e in listing if e.get('z') != entry['z']] + [entry]
   with open(listing_path, 'w', encoding='utf-8') as f:

@@ -2,6 +2,12 @@
 
 FamilySearch Sync, a rewrite of PersonFS by Jean Michault. Newest first.
 
+## 0.17.0 — 2026-12-14
+- First public beta, read-only on FamilySearch.
+- README: privacy, known limitations, how to give feedback, a note that the
+  sign-in page is provisional, and screenshots.
+- GitHub issue templates (bug, suggestion) and Discussions for questions.
+
 ## 0.16.2 — 2026-12-11
 - Moved to its own repository,
   [antarias/gramps-familysearch-sync](https://github.com/antarias/gramps-familysearch-sync),

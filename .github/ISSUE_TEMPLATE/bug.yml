@@ -1,0 +1,39 @@
+name: Bug report
+description: Something does not work as described
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for trying FamilySearch Sync. **Do not paste personal data** (names
+        or dates of living persons) and nothing from the sign-in (the JWT block or
+        any token).
+  - type: input
+    id: version
+    attributes:
+      label: FamilySearch Sync version
+      description: Help → Plugin Manager, or the CHANGELOG.
+      placeholder: "0.17.0"
+    validations:
+      required: true
+  - type: input
+    id: gramps
+    attributes:
+      label: Gramps version and system
+      placeholder: "Gramps 6.0.6, Windows 11"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you do?
+      description: The tool, gramplet button or view, and the steps.
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened, and what did you expect?
+      description: The error message or the Results text, without personal data.
+    validations:
+      required: true

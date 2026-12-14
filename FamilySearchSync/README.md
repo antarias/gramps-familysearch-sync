@@ -10,6 +10,13 @@ It is a fork of **PersonFS** by Jean Michault (see [Credits](#credits-and-licens
 and it keeps what PersonFS wrote in a tree. What changed in each version is in
 [CHANGELOG.md](CHANGELOG.md).
 
+![The FS People view with the FamilySearch tags, and the FamilySearch gramplet comparing a person (fictitious sample tree)](../docs/images/fs-people-and-gramplet.png)
+
+> **Public beta.** It works on real trees, but it is new: back up your tree,
+> review what you accept, and tell us what you find (see
+> [Feedback](#feedback)). FamilySearch Sync is an independent project, not
+> made, endorsed or supported by FamilySearch.
+
 ## Installation
 
 1. In Gramps open the **Addon Manager** (*Edit → Preferences → Addons*) and add
@@ -222,6 +229,8 @@ The charts can show at a glance who is linked and how it compares, through the
 The fan charts do not use tags. A person linked but never compared has no
 FamilySearch tag yet: run Compare (or Refresh in the gramplet) to tag it.
 
+![Pedigree with tag colours: the linked persons in green](../docs/images/pedigree-tags.png)
+
 ## Sign-in
 
 The first time FamilySearch is needed, a dialog asks you to sign in with your
@@ -234,6 +243,23 @@ browser (two-step verification works):
 
 The sign-in lasts until Gramps is closed. It is never saved, and your
 password is typed only on the FamilySearch page.
+
+The sign-in currently goes through the community *FamilySearch
+Authenticator* page, which shows the token to paste. This is provisional:
+FamilySearch Sync will move to its own registered FamilySearch application,
+and the way to sign in may change then.
+
+## Privacy
+
+- Your FamilySearch password is typed only on the FamilySearch page; the
+  addon never sees it. The sign-in token lives in memory until Gramps closes
+  and is never saved or logged.
+- Only FamilySearch is contacted (and the sign-in page above). There is no
+  telemetry and nothing is sent anywhere else.
+- What is downloaded is kept in the local [cache](#familysearch-cache), which
+  may include living persons that FamilySearch shows you. Delete it when you
+  no longer need it.
+- Nothing is written to FamilySearch.
 
 ## FamilySearch cache
 
@@ -264,7 +290,25 @@ any time.
 | The data looks old | **Refresh** in the gramplet, or run the tool with the cache days at 0. |
 | The Gramps People views are gone | They are hidden on purpose: see [People views](#people-views-with-the-fsid). |
 | No tag colours in Pedigree | Tick *Show tags* in its *Configure View*; a person never compared has no tag. |
-| Something else | Note what you did and the error, and open an issue at [antarias/gramps-familysearch-sync](https://github.com/antarias/gramps-familysearch-sync/issues). |
+| Something else | See [Feedback](#feedback). |
+
+## Known limitations
+
+- Read-only: nothing can be sent to FamilySearch yet (writing is planned
+  once FamilySearch Sync has its own registered application).
+- The user interface is in English (a Spanish translation is planned).
+- Used on Windows with Gramps 6.0; the automated tests also run on Linux.
+  Linux desktops and macOS have not been tried by users yet.
+- Notes and memories are not compared or copied.
+- The fan charts do not show the FamilySearch tags.
+
+## Feedback
+
+- Bugs and suggestions: [open an issue](https://github.com/antarias/gramps-familysearch-sync/issues/new/choose).
+  Say your Gramps version and system, what you did and what happened.
+  **Do not paste personal data** (names, dates of living persons) or anything
+  from the sign-in.
+- Questions and comments: [Discussions](https://github.com/antarias/gramps-familysearch-sync/discussions).
 
 ## Moving from PersonFS
 
