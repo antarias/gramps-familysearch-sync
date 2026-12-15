@@ -19,6 +19,7 @@ from .errors import FsError, SessionExpired, PersonNotFound, PersonDeleted
 
 API = 'https://api.familysearch.org'
 FS_JSON = 'application/x-fs-v1+json'
+GEDCOMX_JSON = 'application/x-gedcomx-v1+json'
 ATOM_JSON = 'application/x-gedcomx-atom+json'
 USER_AGENT = 'FamilySearchSync (Gramps addon)'
 TRUSTED_HOST_SUFFIX = '.familysearch.org'
@@ -187,3 +188,72 @@ class Session:
                       url=first_url)
       raise FsError('FamilySearch answered HTTP %d' % status, status=status,
                     url=first_url)
+
+  def send(self, method, path, body=None, reason=None, allowed=(200, 201, 204)):
+    """
+    A write: POST (with a JSON body) or DELETE -> Response. Unlike get(), a
+    write is never repeated after a network error or a 5xx answer, because
+    FamilySearch may have applied it; only 429 (refused before doing
+    anything) is retried. Redirects are not followed. `reason` goes in the
+    X-Reason header (deletes). Errors carry FamilySearch's own message.
+    """
+    if method not in ('POST', 'DELETE'):
+      raise ValueError('unsupported method %s' % method)
+    url = self.url(path)
+    if not _trusted(url):
+      raise FsError('refusing to send the session to %s' %
+                    urllib.parse.urlsplit(url).hostname, url=url)
+    headers = {'Accept': GEDCOMX_JSON, 'Authorization': 'Bearer ' + self._token,
+               'User-Agent': USER_AGENT}
+    data = None
+    if body is not None:
+      data = json.dumps(body).encode('utf-8')
+      headers['Content-Type'] = GEDCOMX_JSON
+    if reason:
+      headers['X-Reason'] = reason
+    attempt = 0
+    while True:
+      request = urllib.request.Request(url, data=data, headers=headers, method=method)
+      try:
+        response = self._open(request, timeout=self.timeout)
+        status = getattr(response, 'status', None) or response.getcode()
+        answer = dict(response.headers or {})
+        raw = response.read()
+      except urllib.error.HTTPError as error:
+        status = error.code
+        answer = dict(error.headers or {})
+        raw = error.read() if hasattr(error, 'read') else b''
+      except (urllib.error.URLError, OSError) as error:
+        raise FsError('FamilySearch cannot be reached (the change may or may not have '
+                      'been applied; check it on FamilySearch): %s'
+                      % getattr(error, 'reason', error), url=url)
+      if status == 429 and attempt < self.retries:
+        attempt += 1
+        wait = _header(answer, 'Retry-After')
+        try:
+          wait = float(wait)
+        except (TypeError, ValueError):
+          wait = 2 ** attempt
+        self._sleep(min(max(wait, 0), self.max_wait))
+        continue
+      result = Response(status=status, url=url, final_url=url, headers=answer,
+                        body=_decode(raw))
+      if status in allowed:
+        return result
+      if status == 401:
+        raise SessionExpired('the FamilySearch session expired; sign in again',
+                             status=status, url=url)
+      raise FsError('FamilySearch answered HTTP %d to %s%s'
+                    % (status, method, _messages(result.body, raw)), status=status, url=url)
+
+
+def _messages(body, raw):
+  """ ': message; message' from a FamilySearch error answer, or a short raw excerpt """
+  texts = []
+  if isinstance(body, dict):
+    for error in body.get('errors') or []:
+      if isinstance(error, dict) and error.get('message'):
+        texts.append(str(error['message']))
+  if not texts and raw:
+    texts.append(raw[:300].decode('utf-8', 'replace').strip())
+  return (': ' + '; '.join(texts)) if texts else ''

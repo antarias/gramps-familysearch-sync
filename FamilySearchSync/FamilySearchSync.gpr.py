@@ -77,6 +77,25 @@ register(TOOL,
     include_in_listing = False,
 )
 
+# Experimental, for development: checks whether the sign-in can write.
+register(TOOL,
+    id = 'FamilySearchSync write test',
+    name = _("FamilySearch Sync: Write test (experimental)"),
+    description = _("Checks whether FamilySearch accepts changes from this addon, "
+                    "with the smallest changes that can be undone."),
+    version = '0.17.1',
+    gramps_target_version = TARGET,
+    help_url = HELP_URL,
+    status = UNSTABLE,
+    fname = 'FamilySearchSyncWriteTest.py',
+    category = TOOL_DBPROC,
+    toolclass = 'WriteTestTool',
+    optionclass = 'WriteTestOptions',
+    tool_modes = [TOOL_MODE_GUI],
+    authors = ['Antonio Arias'],
+    include_in_listing = False,
+)
+
 register(GRAMPLET,
     id = 'FamilySearchSync gramplet',
     name = _("FamilySearch Sync"),
